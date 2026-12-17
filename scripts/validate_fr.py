@@ -62,6 +62,17 @@ def parse_front(text):
     return fm, text[m.end():]
 
 
+def check_sources_used(fm, body, name):
+    """V5: mã S-/A- nhắc trong thân ticket phải nằm trong `sources` của front matter."""
+    ids = lambda x: set(re.findall(r"\b[SA]-\d{3,}\b", x))
+    declared = ids(fm.get("sources", ""))
+    used = ids(body)
+    extra = sorted(used - declared)
+    if extra:
+        return [f"{name}: thân ticket nhắc nguồn không có trong front matter `sources`: {', '.join(extra)} (thêm vào sources và mục 12, hoặc bỏ trích)"]
+    return []
+
+
 def split_sections(body):
     parts = re.split(r"^##\s+(.+?)\s*$", body, flags=re.M)
     out = {}
@@ -112,7 +123,8 @@ def validate_text(text, name):
             if not re.search(rf"^\s*{kw}\b", sc, re.M):
                 errs.append(f"{name}: Scenario #{i} thiếu '{kw}'")
     tags = set(re.findall(r"@(\w+)", ac))
-    for need in ("happy", "alternative", "exception"):
+    is_nfr = bool(fm and str(fm.get("title", "")).strip().strip('"').startswith("NFR"))
+    for need in (("happy", "exception") if is_nfr else ("happy", "alternative", "exception")):
         if need not in tags:
             errs.append(f"{name}: section 8 thiếu scenario gắn thẻ @{need}")
     # mã BR chỉ được tính khi nằm trên dòng Scenario/tag (không tính dòng ghi chú)
@@ -151,6 +163,8 @@ def validate_text(text, name):
     m = TECH_LEAK.search(body)
     if m:
         errs.append(f"{name}: lẫn giải pháp kỹ thuật ('{m.group(0)}') - yêu cầu chỉ mô tả hành vi")
+    if fm:
+        errs += check_sources_used(fm, body, name)
     return errs, fm
 
 
@@ -303,6 +317,40 @@ def find_cycle(deps):
     return None
 
 
+def check_model(run):
+    """Truy vết của model.yaml: mọi mục có src (trừ kind: assumption), mã S tồn tại trong sources.md, ID không trùng."""
+    run = Path(run)
+    mp, sp = run / "model.yaml", run / "sources.md"
+    if not mp.exists():  # cho phép tên có hậu tố, ví dụ mau/model-mau.yaml
+        mp = next(iter(sorted(run.glob("model*.yaml"))), mp)
+    if not sp.exists():
+        sp = next(iter(sorted(run.glob("sources*.md"))), sp)
+    if not mp.exists() or not sp.exists():
+        return [f"{run}: cần có cả model.yaml và sources.md"]
+    model = re.sub(r"(?m)\s+#.*$", "", mp.read_text(encoding="utf-8"))
+    defined = set(re.findall(r"(?m)^\|\s*(S-\d{3,})\s*\|", sp.read_text(encoding="utf-8")))
+    errs, seen = [], {}
+    blocks = re.split(r"(?m)^\s*- id:\s*", model)[1:]
+    for b in blocks:
+        ident = b.split("\n")[0].strip().strip('"')
+        if ident in seen:
+            errs.append(f"model.yaml: ID trùng {ident}")
+        seen[ident] = True
+        is_conflict = ident.startswith("CF-")
+        has_src = re.search(r"\bsrc\s*:", b) or re.search(r"\ba\s*:\s*S-", b)
+        empty = re.search(r"\bsrc\s*:\s*\[\s*\]", b)
+        assumed = re.search(r"kind\s*:\s*assumption", b)
+        if not has_src and not is_conflict:
+            errs.append(f"model.yaml: {ident} không có src")
+        elif empty and not assumed:
+            errs.append(f"model.yaml: {ident} có src rỗng nhưng không phải kind: assumption")
+        if assumed and not re.search(r"confidence\s*:", b):
+            errs.append(f"model.yaml: {ident} là assumption nhưng thiếu confidence")
+    for sid in sorted(set(re.findall(r"\bS-\d{3,}\b", model)) - defined):
+        errs.append(f"model.yaml: trích {sid} không có trong sources.md")
+    return errs
+
+
 def validate_run(run, cross):
     errs = []
     files = sorted((run / "fr").glob("FR-*.md"))
@@ -352,6 +400,18 @@ def main():
         if errs:
             print("Validator FR phát hiện lỗi, hãy sửa:\n- " + "\n- ".join(errs), file=sys.stderr)
             return 2
+        return 0
+
+    if "--model" in args:
+        errs = []
+        for a in [x for x in args if not x.startswith("--")]:
+            errs += check_model(a)
+        if errs:
+            print(f"FAIL — {len(errs)} lỗi:")
+            for e in errs:
+                print(" -", e)
+            return 1
+        print("OK — model.yaml truy vết được về sources.md.")
         return 0
 
     cross = "--all" in args

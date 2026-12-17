@@ -14,7 +14,8 @@ model: opus
 TODO: một câu, bạn là ai và chịu trách nhiệm điều gì.
 
 ## Input
-TODO: file nào bạn được đọc (đường dẫn dưới `runs/<run>/`).
+`runs/<run>/model.yaml` (và `sources.md` để trích nguồn).
+TODO: nêu rõ file nào bạn được đọc và bạn KHÔNG được đọc gì khác.
 
 ## Output
 Một file duy nhất: `runs/<run>/questions.md`

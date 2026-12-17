@@ -14,7 +14,8 @@ model: haiku
 TODO: một câu, bạn là ai và chịu trách nhiệm điều gì.
 
 ## Input
-TODO: file nào bạn được đọc (đường dẫn dưới `runs/<run>/`).
+Dữ liệu thô nằm ở `inputs/<tên-case>/` (KHÔNG phải `runs/`); đường dẫn do lệnh `/ba-run <run> <đường-dẫn>` truyền vào.
+TODO: nêu rõ file nào bạn được đọc và bạn KHÔNG được đọc gì khác.
 
 ## Output
 Một file duy nhất: `runs/<run>/sources.md`

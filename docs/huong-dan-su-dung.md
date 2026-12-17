@@ -160,9 +160,9 @@ Ticket còn `[ASSUMPTION]` hoặc `[OPEN]` chưa nên giao cho dev.
   - Case 2: 0/2 đạt sau 2 vòng tự động (13/16 và 12/16); sau khi sửa tay các lỗi nhỏ và chỉnh backlog thì 2/2 đạt (15/16 và 14/16), nhưng consistency vẫn tìm ra 1 lỗi nghiêm trọng nên không xuất.
   - Case 4: 2/3 đạt; ticket còn lại giảm từ 13/16 xuống 12/16 ở vòng 2 vì bản sửa tạo thêm phụ thuộc mới.
   Đừng kỳ vọng mọi ticket đạt sau 2 vòng, và đừng kỳ vọng vòng sửa nào cũng tăng điểm.
-- Ticket phi chức năng (hiệu năng, số người dùng): template 12 section chưa hợp; scenario dễ bị viết sẵn kết quả đo nên hệ thống không thể làm chúng fail. Hãy đọc kỹ phần Kiểm thử của loại ticket này.
+- Ticket phi chức năng (hiệu năng, số người dùng): dùng `template-nfr.md` (writer tự chọn khi tiêu đề bắt đầu "NFR -"). Thử trên case 4: điểm 13/16 (không vượt bản dùng template thường), tốt hơn ở tính kiểm thử được nhưng vẫn còn scenario chỉ là quy tắc chấm. Validator chỉ yêu cầu `@happy` và `@exception` cho NFR.
 - Báo cáo của writer có thể lệch với file thật (ví dụ báo đã đổi tag nhưng file không đổi). Đối chiếu với file.
-- Validator so ticket với `backlog.yaml` (BR, nguồn, phụ thuộc) nhưng chưa kiểm mã nguồn S-/A- nhắc trong thân ticket có nằm ở front matter hay không.
+- Validator so ticket với `backlog.yaml` (BR, nguồn, phụ thuộc) và kiểm mã nguồn S-/A- nhắc trong thân ticket có nằm ở front matter (V5). Lệnh `python scripts/validate_fr.py --model runs/<run>` kiểm truy vết của `model.yaml` về `sources.md`. Validator **không** đánh giá nội dung có đúng nghiệp vụ hay không.
 - Ticket có nhiều rule trở nên rất dài.
 - Chạy không tương tác (`claude -p`) chưa được thử. Kiểm tra điều khoản subscription trước khi tự động hóa.
 

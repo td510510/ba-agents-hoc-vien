@@ -8,6 +8,7 @@ description: Chuẩn viết và chấm ticket Functional Requirement (template 1
 Tài liệu tham chiếu (đọc khi cần, không đọc hết nếu không cần):
 
 - `template.md` — khung ticket bắt buộc (12 section, front matter).
+- `template-nfr.md` — khung riêng cho ticket phi chức năng (tiêu đề bắt đầu "NFR -"): giữ 12 tiêu đề nhưng đổi cách điền, scenario phải là phép đo mà hệ thống có thể làm fail.
 - `rubric.md` — thang chấm 8 tiêu chí cho critic.
 - `glossary.md` — thuật ngữ nghiệp vụ; dùng ĐÚNG tên, không đặt đồng nghĩa mới.
 - `examples/good-FR.md` — ticket đạt chuẩn (copy phong cách).
