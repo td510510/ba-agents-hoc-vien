@@ -1,0 +1,16 @@
+Họp: Thiết kế tính năng hoàn tiền — 2026-01-12
+Tham dự: Lan (CSKH), Minh (Kế toán), Hùng (PO), Trang (Pháp chế)
+
+Hùng: Mục tiêu là cho khách tự gửi yêu cầu hoàn tiền, CSKH duyệt, kế toán hoàn.
+Lan: Khách chỉ được hoàn trong 7 ngày từ ngày giao, đúng chính sách đang đăng trên web.
+Minh: Bên kế toán đang áp dụng 14 ngày với khách VIP, không nên bỏ.
+Hùng: Cái đó để xem sau. Còn đơn lớn thì quản lý duyệt, tầm trên 5 triệu.
+Lan: Mình nghĩ 3 triệu thôi, trên 3 triệu là rủi ro rồi.
+Minh: Hoàn tiền phải về đúng phương thức khách đã thanh toán, trừ COD thì chuyển khoản.
+Trang: Mọi thao tác duyệt/từ chối phải lưu vết, và thông tin tài khoản ngân hàng khách phải được mã hóa theo quy định.
+Hùng: Khách cần nhận thông báo, qua email hoặc app đều được.
+Lan: Xử lý phải nhanh, khách đừng chờ lâu.
+Minh: Hoàn tiền phải đối soát được với sổ cuối ngày.
+Hùng: Có thể cho hoàn một phần nữa, nhưng phase sau.
+Lan: Từ chối thì phải có lý do để khách hiểu.
+Trang: Tôi sẽ kiểm tra lại thời gian lưu log với bộ phận compliance.

@@ -1,0 +1,7 @@
+Yêu cầu từ ban giám đốc (chuyển qua email, 2026-01-20):
+
+Làm giúp mình màn hình báo cáo hoàn tiền cho quản lý. Cần dùng Redis cache cho nhanh, load dưới 1 giây, giao diện phải thân thiện và dễ dàng dùng.
+Quản lý có thể xem tất cả, lọc theo nhiều tiêu chí, xuất file, v.v.
+Hệ thống phải bảo mật và đáp ứng được lượng người dùng lớn.
+Dữ liệu khách hàng thì lưu vĩnh viễn để tiện phân tích. Khi khách yêu cầu xóa dữ liệu thì xóa ngay trong vòng 24 giờ.
+Chỉ ai có quyền mới được xem. Báo cáo cập nhật real-time, nhưng chỉ cần cuối ngày là được.

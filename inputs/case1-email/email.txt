@@ -1,0 +1,15 @@
+From: Lan Nguyen (Trưởng CSKH)
+To: Team Product
+Date: 2026-01-05
+Subject: Cho khách tự yêu cầu hoàn tiền
+
+Chào team,
+
+Hiện nay khách muốn hoàn tiền phải gọi hotline, CSKH nhập tay vào hệ thống, mỗi tuần mình nhận khoảng 400 cuộc như vậy và rất quá tải. Mình muốn khách có thể tự gửi yêu cầu hoàn tiền ngay trên trang chi tiết đơn hàng.
+
+Theo chính sách hiện tại thì chỉ hoàn trong 7 ngày kể từ ngày giao. Mỗi đơn chỉ được một yêu cầu thôi, tránh khách gửi trùng. Khách cần chọn lý do (hàng lỗi, sai mô tả, giao thiếu...) và có thể ghi chú thêm.
+
+Sau khi khách gửi, CSKH sẽ xem và duyệt. Với đơn lớn thì phải có quản lý duyệt. Mình muốn xử lý nhanh để khách không phải chờ lâu. Khách cũng cần được báo khi có kết quả.
+
+Cảm ơn team,
+Lan

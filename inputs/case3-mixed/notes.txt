@@ -1,0 +1,13 @@
+[Chat Slack #refund, 2026-01-14]
+Hùng: bên mình chốt "đã giao" = trạng thái DELIVERED từ hãng vận chuyển nhé
+Minh: đồng ý, nhưng đơn giao thất bại 2 lần thì tự hoàn luôn không cần khách yêu cầu?
+Hùng: để mình hỏi lại
+
+[Email Trang → Hùng, 2026-01-15]
+Dữ liệu thẻ/tài khoản ngân hàng không được hiển thị đầy đủ trên giao diện CSKH, chỉ 4 số cuối. Log truy cập dữ liệu này phải lưu tối thiểu 2 năm theo quy định nội bộ (chờ compliance xác nhận lại).
+
+[Ghi chú tay — bảng quy tắc từ kế toán, đã gõ lại]
+- Đơn dưới 500.000đ: CSKH duyệt luôn
+- Từ 500.000đ đến 3.000.000đ: CSKH duyệt, ghi nhận lý do bắt buộc
+- Trên 3.000.000đ: quản lý CSKH duyệt
+- Phí vận chuyển: không hoàn nếu lý do là "đổi ý"
