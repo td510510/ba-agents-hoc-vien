@@ -48,7 +48,7 @@ Mỗi module có **Đề bài** và **Tiêu chí**. Tiêu chí đánh dấu ★ 
 ---
 
 ## Module 3 — Intake và Extractor
-**Đề bài:** Viết `intake` và `extractor`, chạy trên case 1 và case 2. Kiểm tra truy vết.
+**Đề bài:** Viết `intake` và `extractor`, chạy trên case 1 và case 2. Kiểm tra truy vết. Tham chiếu định dạng ở `mau/` (README của thư mục đó nêu rõ được và không được làm gì với mẫu) và bảng quy tắc theo agent trong `CLAUDE.md`.
 
 | Tiêu chí | Bắt buộc |
 |---|---|

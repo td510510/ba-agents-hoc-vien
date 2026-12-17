@@ -21,6 +21,25 @@ Mọi kết quả của một lần chạy nằm trong `runs/<run-name>/`.
 6. **Dừng ở checkpoint.** Không tự vượt CHECKPOINT 1 (trả lời câu hỏi) và CHECKPOINT 2 (duyệt backlog) khi chưa có xác nhận của người dùng.
 7. Việc kiểm tra tất định (đủ section, ID trùng, cấu trúc Gherkin) do `scripts/validate_fr.py` làm, không dùng phán đoán của LLM.
 
+### Quy tắc nào áp dụng cho agent nào (và áp dụng bằng cách nào)
+
+`✓` = áp dụng. Ô trống = không áp dụng cho agent đó. Cùng một quy tắc có thể có cách làm khác nhau ở từng agent.
+
+| Quy tắc | intake | extractor | gap-hunter | decomposer | fr-writer | critic | consistency | exporter |
+|---|---|---|---|---|---|---|---|---|
+| 1 Không bịa | ✓ chép nguyên văn | ✓ mọi mục có `src`; suy ra thì `kind: assumption` | ✓ gợi ý không chứa con số tự nghĩ | ✓ mọi BR có `src` | ✓ `[ASSUMPTION]` | ✓ tìm chi tiết bịa | ✓ so với nguồn | |
+| 2 Không giải pháp kỹ thuật | | ✓ tên công nghệ là `constraints`, không phải yêu cầu | ✓ không dùng thuật ngữ kỹ thuật trong câu hỏi | ✓ không đưa vào tiêu đề FR | ✓ | ✓ kiểm tra | | |
+| 3 Con số cụ thể | | ✓ đánh dấu `vague: true`, không đổi thành số | ✓ biến thành câu hỏi (Loại V: không gợi ý số) | | ✓ số có trong BR hoặc câu trả lời | ✓ | | |
+| 4 Giao tiếp qua file | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 5 ID ổn định | ✓ `S-xxx` | ✓ `ACT-/G-/BR-...` | ✓ `Q-xxx` | ✓ `FR-/BR-` (**chỉ agent này cấp mã BR chính thức**) | ✓ không đổi mã | | ✓ kiểm tra trùng | ✓ |
+| 6 Dừng ở checkpoint | | | ✓ kết quả là điểm dừng 1 | ✓ kết quả là điểm dừng 2 | | | | |
+| 7 Kiểm tra tất định bằng script | | | | | ✓ chạy validator tới khi hết lỗi | ✓ dùng kết quả validator, không tự đếm | ✓ | ✓ từ chối xuất nếu validator lỗi |
+
+Ghi chú:
+- Quy tắc 6 do **lệnh `/ba-*`** thực thi (không chạy tiếp khi chưa có người xác nhận), không phải do từng agent.
+- **Mã `BR-`:** extractor đề xuất mã trong `model.yaml`. Decomposer giữ nguyên các mã đó và cấp thêm mã mới trong `business_rules` của `backlog.yaml`; đó là sổ chính thức. Writer chỉ dùng mã có trong sổ này.
+- Định dạng mẫu của `sources.md` và `model.yaml`: xem thư mục `mau/`.
+
 ## Cấu trúc file một lần chạy
 
 ```

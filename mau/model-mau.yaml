@@ -1,0 +1,121 @@
+# Mẫu model.yaml, trích từ sources-mau.md (đổi size giày). Chỉ minh họa định dạng; case của bạn khác.
+# Quy ước chung:
+#   - Mỗi mục có `id` (tiền tố theo nhóm, số 2 chữ số) và `src` (danh sách S-xxx). src rỗng chỉ hợp lệ khi kind: assumption.
+#   - kind: stated (nguồn nói rõ) | assumption (suy ra, phải có confidence). confidence: high | medium | low.
+#   - vague: true nếu có từ không đo được ("nhanh", "lớn", "thân thiện"). Từ mơ hồ không được chuyển thành con số.
+#   - Không bịa: không thêm trường, số, hành vi mà nguồn không nói.
+actors:
+  - id: ACT-01
+    name: "Mai (Trưởng bộ phận Kho, người đưa yêu cầu)"
+    src: [S-002]
+  - id: ACT-02
+    name: "Khách hàng (người đổi size)"
+    src: [S-002]
+  - id: ACT-03
+    name: "Kho (kiểm tra giày nhận lại)"
+    src: [S-005]
+  - id: ACT-04
+    name: "Bình (CSKH)"
+    src: [S-010]
+
+goals:
+  - id: G-01
+    actor: ACT-02
+    text: "Tự đổi size giày trên website, không cần gọi hotline"
+    src: [S-002]
+
+processes:
+  - id: PR-01
+    text: "Khách yêu cầu đổi size -> khách gửi giày về -> Kho kiểm tra giày khi nhận lại. Nguồn chỉ nêu bước kiểm tra của Kho; các bước còn lại là suy ra."
+    src: [S-002, S-005]
+    kind: assumption
+    confidence: low
+
+entities:
+  - id: E-01
+    name: "Yêu cầu đổi size"
+    attributes: ["size mới"]        # chỉ ghi thuộc tính nguồn có nhắc
+    src: [S-002, S-007]
+  - id: E-02
+    name: "Đơn hàng"
+    attributes: ["thời điểm nhận hàng"]
+    src: [S-003]
+
+rules:                               # điều kiện -> kết quả; mã BR do extractor đề xuất, decomposer mới là nơi cấp chính thức
+  - id: BR-001
+    text: "Mỗi đơn hàng chỉ được đổi size tối đa 1 lần"
+    src: [S-003]
+    kind: stated
+    confidence: high
+  - id: BR-002
+    text: "Chỉ được đổi trong vòng 10 ngày kể từ khi nhận hàng"
+    src: [S-003]
+    kind: stated
+    confidence: medium
+    vague: true                      # "10 ngày": ngày lịch hay ngày làm việc? Nguồn không nói; hỏi ở gap-hunter
+  - id: BR-003
+    text: "Giày đã mang rồi thì không được đổi"
+    src: [S-004]
+    kind: stated
+    confidence: medium
+    vague: true                      # "đã mang" kiểm tra thế nào?
+  - id: BR-004
+    text: "Khi size mới hết hàng, khách được chọn hoàn tiền hoặc chờ"
+    src: [S-007]
+    kind: stated
+    confidence: low                  # chính nguồn nói "tính sau" (S-008): có thể ngoài phạm vi
+  - id: BR-005
+    text: "Phí vận chuyển chiều đổi do khách trả"
+    src: [S-009]
+    kind: stated
+    confidence: low                  # mâu thuẫn với S-010, xem CF-01
+
+nfr:
+  - id: NFR-01
+    category: performance
+    text: "Phải làm nhanh, khách đừng phải chờ lâu"
+    metric: "chưa có số đo"
+    src: [S-006]
+    vague: true
+
+constraints:
+  - id: CON-01
+    type: scope
+    text: "Xử lý trường hợp size mới hết hàng để sau"
+    src: [S-008]
+  - id: CON-02
+    type: time_budget
+    text: "Không có nguồn nêu thời hạn hoặc ngân sách"
+    src: []
+    kind: assumption
+    confidence: low
+
+assumptions:
+  - id: AS-01
+    text: "'10 ngày' (S-003) được giả định là ngày lịch; chưa xác nhận"
+    src: [S-003]
+    kind: assumption
+    confidence: low
+  - id: AS-02
+    text: "'Giày' áp dụng cho mọi sản phẩm giày trong cửa hàng; nguồn không nêu ngoại lệ"
+    src: [S-002]
+    kind: assumption
+    confidence: low
+
+conflicts:                           # a và b là hai nguồn mâu thuẫn; mâu thuẫn do hai người khác nhau nói thì ghi cả người nói
+  - id: CF-01
+    a: S-009
+    b: S-010
+    note: "Phí vận chuyển chiều đổi: Mai nói khách trả, Bình nói công ty chịu"
+
+terms:
+  - id: T-01
+    term: "nhanh"
+    note: "Không có số đo; liên quan NFR-01"
+    src: [S-006]
+    vague: true
+  - id: T-02
+    term: "đã mang rồi"
+    note: "Không nêu cách kiểm tra"
+    src: [S-004]
+    vague: true

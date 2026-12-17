@@ -10,6 +10,7 @@ chạy bằng **Claude Code với tài khoản subscription** (không cần API 
 | Skill `fr-standard`: template, rubric, glossary, ví dụ tốt/xấu | Tùy chỉnh template/rubric/glossary theo tổ chức của bạn (M2) |
 | `scripts/validate_fr.py`, `scripts/export_jira.py` | Một kiểm tra mới cho validator (M7) |
 | 4 bộ đầu vào ở `inputs/` | Một yêu cầu thật **đã ẩn danh** làm capstone |
+| Thư mục `mau/`: mẫu **định dạng** `sources.md` và `model.yaml` trên một tình huống riêng, và bảng "quy tắc nào cho agent nào" trong `CLAUDE.md` | Nội dung cho case của bạn (đừng chép nội dung mẫu) |
 
 Đề bài và tiêu chí chấm: [bai-tap.md](bai-tap.md). Cách dùng tool: [docs/huong-dan-su-dung.md](docs/huong-dan-su-dung.md).
 
